@@ -10,17 +10,37 @@
 
 
 ## マルチスレッドの概念
-* To be written
+
+#### スレッドとは？
+* 「並列処理に対応したOS上でのプログラムの最小の実行単位」（[e-Words](http://e-words.jp/w/%E3%82%B9%E3%83%AC%E3%83%83%E3%83%89.html)より）
+* ソースコードに書かれた命令が、一連の流れの中で順に実行されるのを、糸（Thread）に例えている
+
+#### マルチスレッドとは？
+* 複数のスレッドを同時並行に実行すること
+* マルチコアCPUの登場により、真の意味で「同時並行に」スレッドを実行できるようになった
+
+<img src="https://raw.github.com/wiki/rironriron/UTdroid_MultiThread/MultiThread.png" width="600px">
 
 
 ## Androidでの実装方法
 
 #### ThreadとHandler
-* Threadは、Java言語の汎用的なクラスで、マルチスレッド処理の実装に
-* Handlerは、Android独自のクラスで、
+* AndroidのActivityは、UIの描画を司るUIスレッドのみが存在するシングルスレッド設計
+ * しかし、UIスレッドで高負荷な命令を実行すると、UIの描画がおろそかになりフリーズ状態になってしまう
+ * Threadクラスを使って、別のスレッドを生成することで、UIスレッドの負荷を低減できる
+* ただし、Androidには【UIスレッド以外のスレッドでUIの描画をしてはいけない】という制約がある
+ * Handlerクラスを使って、スレッド間での意思疎通を行うことで、上記の制約を回避できる
+ * Handler経由でUIスレッドに渡された命令は、次にUIスレッドが暇になった時に実行される
+
+<img src="https://raw.github.com/wiki/rironriron/UTdroid_MultiThread/Handler.png" width="600px">
 
 #### AsyncTask
-* AsyncTaskは、Android独自のクラスで、マルチスレッド処理を簡便に
+* マルチスレッド処理（非同期処理）をより簡潔に記述するためクラス
+* Java言語にはないAndroid独自の機能
+* 大きく3つの実行フェーズが用意されており、自然な流れで命令を記述できる
+ * onPreExecute（呼び出し元のスレッドで実行）
+ * doInBackground（別スレッドで実行）
+ * onPostExecute（呼び出し元のスレッドで実行）
 
 #### ライブラリの利用
 * 通信機能の実装にあたっては、UIスレッドと通信用スレッドの分離やエラー処理など、考慮すべき事が多く、煩雑なコードになりがち
