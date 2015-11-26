@@ -33,6 +33,7 @@
 * ただし、Androidには【UIスレッド以外のスレッドでUIの描画をしてはいけない】という制約がある
  * Handlerクラスを使って、スレッド間での意思疎通を行うことで、上記の制約を回避できる
  * Handler経由でUIスレッドに渡された命令は、次にUIスレッドが暇になった時に実行される
+* Threadクラスから生成したスレッドのインスタンスは、1回だけしか実行できない（再利用はできない）
 
 <img src="https://raw.github.com/wiki/rironriron/UTdroid_MultiThread/Handler.png" width="600px">
 
